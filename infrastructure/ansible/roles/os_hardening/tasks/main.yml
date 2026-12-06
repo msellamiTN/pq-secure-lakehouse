@@ -1,0 +1,7 @@
+---
+- name: Ensure automatic security updates are not assumed
+  ansible.builtin.debug:
+    msg: >-
+      OS-specific hardening must be implemented in distribution-specific task
+      files after the supported Linux distributions and release versions are
+      selected. This role intentionally does not make unsafe assumptions.
