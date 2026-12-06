@@ -1,0 +1,11 @@
+---
+- name: Configure PQ-Secure Lakehouse Linux nodes
+  hosts: kubernetes_nodes
+  become: true
+  gather_facts: true
+  serial: 1
+
+  roles:
+    - role: os_hardening
+    - role: container_runtime
+    - role: kubernetes_prerequisites
