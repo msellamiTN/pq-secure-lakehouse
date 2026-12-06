@@ -1,0 +1,44 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ansible
+**/vault-password-file
+*.retry
+.vault_pass
+
+# Packer
+packer_cache/
+*.pkrvars.hcl
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kubeconfig
+kubeconfig
+secrets/
+!security/secrets/
+!security/secrets/README.md
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
