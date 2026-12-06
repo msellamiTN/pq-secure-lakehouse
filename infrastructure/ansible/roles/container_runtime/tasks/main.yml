@@ -1,0 +1,13 @@
+---
+- name: Verify container runtime is already available
+  ansible.builtin.command: crictl info
+  register: crictl_info
+  changed_when: false
+  failed_when: false
+
+- name: Report missing runtime for platform bootstrap
+  ansible.builtin.debug:
+    msg: >-
+      A supported runtime must be installed by a distribution-specific,
+      version-pinned task set before Kubernetes bootstrap.
+  when: crictl_info.rc != 0
