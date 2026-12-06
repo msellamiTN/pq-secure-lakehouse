@@ -1,5 +1,10 @@
-# Packer
+# Packer image workflow
 
-Use Packer only where immutable VM images are needed (typically on-premises and self-managed Kubernetes nodes). Build images from approved base images, apply minimum OS configuration and security updates, scan the resulting artifacts, record provenance, and publish immutable image identifiers.
+Initially use Packer only for self-managed on-premises nodes. Managed cloud worker images remain provider-managed unless a supported custom-image mechanism is explicitly selected.
 
-Managed Kubernetes node images remain provider-managed unless a provider-supported custom-image workflow is explicitly selected.
+1. Pin maintained OS source image and Packer plugins.
+2. Apply approved updates and baseline.
+3. Remove build credentials and machine-specific identity.
+4. Scan and attest the image.
+5. Publish immutable image ID and provenance.
+6. Validate on a disposable node before promotion.
