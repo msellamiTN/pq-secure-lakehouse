@@ -1,7 +1,6 @@
 ---
-- name: Ensure automatic security updates are not assumed
+- name: Report that OS-specific hardening awaits supported distro decision
   ansible.builtin.debug:
     msg: >-
-      OS-specific hardening must be implemented in distribution-specific task
-      files after the supported Linux distributions and release versions are
-      selected. This role intentionally does not make unsafe assumptions.
+      Implement distribution-specific hardening after supported Linux
+      distributions and release versions are selected.
